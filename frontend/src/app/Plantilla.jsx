@@ -176,11 +176,14 @@ export default function Plantilla() {
             </div>
             <button
               type="button"
-              className="boton d-escritorio"
+              className="boton boton-salir"
               onClick={cerrarSesion}
+              aria-label="Cerrar sesión"
+              title="Finalizar sesión en el sistema"
               style={{ borderColor: 'rgba(255,255,255,0.5)', color: '#ffffff', background: 'transparent' }}
             >
-              Cerrar sesión
+              <LogOut size={16} aria-hidden="true" />
+              <span className="texto-ocultable-movil">Cerrar sesión</span>
             </button>
           </div>
         </header>
@@ -315,12 +318,13 @@ export default function Plantilla() {
             {/* Botón de acceso directo para Cerrar sesión */}
             <button
               type="button"
-              className="boton d-escritorio"
+              className="boton boton-salir"
               onClick={cerrarSesion}
+              aria-label="Cerrar sesión"
               title="Finalizar sesión en el sistema"
             >
               <LogOut size={16} aria-hidden="true" />
-              Cerrar sesión
+              <span className="texto-ocultable-movil">Cerrar sesión</span>
             </button>
           </div>
         </header>

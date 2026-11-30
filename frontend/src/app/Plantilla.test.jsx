@@ -72,3 +72,10 @@ describe('Título de la pestaña del navegador (WCAG 2.4.2)', () => {
     expect(document.title).toBe('Mi Historial de Movimientos — Bicicletas UCSM');
   });
 });
+
+describe('Cerrar sesión siempre visible', () => {
+  it.each([[1], [2], [3], [4]])('el rol %i tiene el botón «Cerrar sesión» en la barra', (idRol) => {
+    montar(idRol);
+    expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeInTheDocument();
+  });
+});

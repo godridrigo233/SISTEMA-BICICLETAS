@@ -1589,7 +1589,8 @@ fieldset legend {
   .texto-ocultable-movil {
     display: none;
   }
-  .boton-ayuda {
+  .boton-ayuda,
+  .boton-salir {
     padding: 0;
     width: 44px;
     min-width: 44px;
