@@ -273,7 +273,7 @@ export default function PanelGarita() {
           <p className="ayuda">Aún no hay movimientos registrados hoy por este operador.</p>
         ) : (
           <div className="tabla-desplazable" style={{ margin: '8px 0 0' }}>
-            <table className="tabla">
+            <table className="tabla tabla-tarjetas">
               <thead>
                 <tr>
                   <th>Hora</th>
@@ -286,15 +286,15 @@ export default function PanelGarita() {
               <tbody>
                 {movimientos.map((m) => (
                   <tr key={m.clave}>
-                    <td><span style={{ fontWeight: 600 }}>{m.hora}</span></td>
-                    <td>{m.titular}</td>
-                    <td>{m.bici}</td>
-                    <td>
+                    <td data-etiqueta="Hora"><span style={{ fontWeight: 600 }}>{m.hora}</span></td>
+                    <td data-etiqueta="Estudiante">{m.titular}</td>
+                    <td data-etiqueta="Bicicleta">{m.bici}</td>
+                    <td data-etiqueta="Tipo">
                       <span className={`etiqueta ${m.tipo === 'INGRESO' ? 'badge-dentro' : 'badge-manual'}`}>
                         {m.tipo}
                       </span>
                     </td>
-                    <td>
+                    <td data-etiqueta="Resultado">
                       <span className={`etiqueta ${m.resultado === 'DENEGADO' ? 'badge-denegado' : 'badge-exitoso'}`}>
                         {m.resultado === 'DENEGADO' ? '✗' : '✓'} {m.resultado}
                       </span>

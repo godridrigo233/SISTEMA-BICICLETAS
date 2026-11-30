@@ -8,7 +8,6 @@ import {
   ClipboardList,
   HelpCircle,
   History,
-  LifeBuoy,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -115,6 +114,11 @@ export default function Plantilla() {
   const nombreRol = NOMBRE_ROL[sesion?.idRol] ?? 'Usuario';
   const iniciales = INICIALES_ROL[sesion?.idRol] ?? 'U';
   const tituloPantalla = TITULOS_RUTA[pathname] || NOMBRE_SISTEMA;
+
+  // WCAG 2.4.2: la pestaña del navegador indica en qué pantalla está el usuario.
+  useEffect(() => {
+    document.title = `${tituloPantalla} — Bicicletas UCSM`;
+  }, [tituloPantalla]);
 
   // Garitero: operación a pantalla completa sin barra lateral (CU-03, CU-04)
   if (esGaritero) {
@@ -352,21 +356,23 @@ function IndicadorConexion({ conectado, siempre = false }) {
 }
 
 /**
- * Accesos de Ayuda y Soporte en la barra superior de todas las pantallas (Nielsen H10; ITIL 4: punto de entrada de
- * incidencias). Soporte lleva la pantalla de origen para que el reporte la incluya.
+ * Acceso único a «Ayuda y soporte» en la barra superior de todas las pantallas (Nielsen H10; ITIL 4: punto de
+ * entrada de incidencias). La página reúne la guía del rol y el canal de soporte, y recibe la pantalla de origen
+ * para que el reporte la incluya. En el celular se muestra solo el ícono para que la barra no se desborde.
  */
 function AccesosAyuda({ pantalla, enGarita = false }) {
   const estilo = enGarita ? { borderColor: 'rgba(255,255,255,0.5)', color: '#ffffff', background: 'transparent' } : undefined;
   return (
-    <>
-      <Link className="boton" to="/ayuda" state={{ desde: pantalla }} style={estilo} title="Guía rápida de su rol">
-        <HelpCircle size={16} aria-hidden="true" />
-        Ayuda
-      </Link>
-      <Link className="boton" to="/ayuda#soporte" state={{ desde: pantalla }} style={estilo} title="Reportar un problema">
-        <LifeBuoy size={16} aria-hidden="true" />
-        Soporte
-      </Link>
-    </>
+    <Link
+      className="boton boton-ayuda"
+      to="/ayuda"
+      state={{ desde: pantalla }}
+      style={estilo}
+      title="Guía de su rol y canal de soporte"
+      aria-label="Ayuda y soporte"
+    >
+      <HelpCircle size={16} aria-hidden="true" />
+      <span className="texto-ocultable-movil">Ayuda y soporte</span>
+    </Link>
   );
 }

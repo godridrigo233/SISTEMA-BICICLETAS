@@ -153,7 +153,7 @@ export default function HistorialPage() {
 
       {pagina && pagina.total > 0 && (
         <div className="tabla-desplazable">
-          <table className="tabla">
+          <table className="tabla tabla-tarjetas">
             <thead>
               <tr>
                 <th>Fecha y hora</th>
@@ -166,23 +166,23 @@ export default function HistorialPage() {
             <tbody>
               {pagina.elementos.map((m) => (
                 <tr key={`${m.fechaUtc}-${m.tipoEvento}-${m.resultado}`}>
-                  <td><span style={{ fontWeight: 600 }}>{fechaPeru(m.fechaUtc)}</span></td>
-                  <td>
+                  <td data-etiqueta="Fecha y hora"><span style={{ fontWeight: 600 }}>{fechaPeru(m.fechaUtc)}</span></td>
+                  <td data-etiqueta="Tipo">
                     <span className={`etiqueta ${m.tipoEvento === 'INGRESO' ? 'badge-dentro' : 'badge-manual'}`}>
                       {m.tipoEvento}
                     </span>
                   </td>
-                  <td>
+                  <td data-etiqueta="Resultado">
                     <span className={`etiqueta ${m.resultado === 'DENEGADO' ? 'badge-denegado' : 'badge-exitoso'}`}>
                       {ETIQUETA[m.resultado]}
                     </span>
                   </td>
-                  <td>
+                  <td data-etiqueta="Registro">
                     <span className="etiqueta" style={{ background: 'var(--gris-100)', borderColor: 'var(--gris-200)' }}>
                       {m.registro === 'MANUAL' ? 'Manual' : 'Automático'}
                     </span>
                   </td>
-                  <td>{m.bicicleta}</td>
+                  <td data-etiqueta="Bicicleta">{m.bicicleta}</td>
                 </tr>
               ))}
             </tbody>

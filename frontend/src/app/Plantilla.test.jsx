@@ -55,10 +55,20 @@ describe('Estado de la conexión con el servidor (Nielsen H1)', () => {
   });
 });
 
-describe('Ayuda y Soporte en todas las pantallas (Nielsen H10; ITIL 4)', () => {
-  it.each([[1], [2], [3], [4]])('el rol %i ve los accesos «Ayuda» y «Soporte»', (idRol) => {
+describe('Ayuda y soporte en todas las pantallas (Nielsen H10; ITIL 4)', () => {
+  it.each([[1], [2], [3], [4]])('el rol %i ve un único acceso «Ayuda y soporte»', (idRol) => {
     montar(idRol);
-    expect(screen.getByRole('link', { name: 'Ayuda' })).toHaveAttribute('href', '/ayuda');
-    expect(screen.getByRole('link', { name: 'Soporte' })).toHaveAttribute('href', '/ayuda#soporte');
+    const enlacesAyuda = screen.getAllByRole('link', { name: 'Ayuda y soporte' });
+    expect(enlacesAyuda).toHaveLength(1);
+    expect(enlacesAyuda[0]).toHaveAttribute('href', '/ayuda');
+    expect(screen.queryByRole('link', { name: 'Soporte' })).not.toBeInTheDocument();
+  });
+});
+
+describe('Título de la pestaña del navegador (WCAG 2.4.2)', () => {
+  it('indica la pantalla actual', () => {
+    vi.mocked(useSesion).mockReturnValue({ sesion: { idRol: 1 }, cerrarSesion: vi.fn() });
+    render(<MemoryRouter initialEntries={['/estudiante/historial']}><Plantilla /></MemoryRouter>);
+    expect(document.title).toBe('Mi Historial de Movimientos — Bicicletas UCSM');
   });
 });

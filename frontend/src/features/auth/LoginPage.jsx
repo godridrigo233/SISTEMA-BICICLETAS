@@ -26,6 +26,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     iniciarPrecalentamiento();
+    document.title = 'Iniciar sesión — Bicicletas UCSM';
   }, []);
 
   if (sesion && !sesion.debeCambiarPassword) return <Navigate to={RUTA_INICIO_POR_ROL[sesion.idRol]} replace />;
