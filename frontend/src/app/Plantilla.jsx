@@ -8,7 +8,6 @@ import {
   ClipboardList,
   HelpCircle,
   History,
-  LifeBuoy,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -19,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { NOMBRE_SISTEMA } from './constantes';
+import LogoSistema from '../componentes/LogoSistema';
 import { useSesion } from '../features/auth/SesionContext';
 import { useConexion } from '../services/conexion';
 import { MENU_POR_ROL, NOMBRE_ROL, ROL } from './rutasPorRol';
@@ -116,6 +116,11 @@ export default function Plantilla() {
   const iniciales = INICIALES_ROL[sesion?.idRol] ?? 'U';
   const tituloPantalla = TITULOS_RUTA[pathname] || NOMBRE_SISTEMA;
 
+  // WCAG 2.4.2: la pestaña del navegador indica en qué pantalla está el usuario.
+  useEffect(() => {
+    document.title = `${tituloPantalla} — Bicicletas UCSM`;
+  }, [tituloPantalla]);
+
   // Garitero: operación a pantalla completa sin barra lateral (CU-03, CU-04)
   if (esGaritero) {
     return (
@@ -123,7 +128,7 @@ export default function Plantilla() {
         <header className="barra barra-garita">
           <div className="logo-institucional">
             <div className="logo-icono-contenedor">
-              <Bike size={22} aria-hidden="true" />
+              <LogoSistema size={30} />
             </div>
             <div className="logo-titulos">
               <span className="logo-marca">UCSM · Control de Bicicletas</span>
@@ -172,11 +177,14 @@ export default function Plantilla() {
             </div>
             <button
               type="button"
-              className="boton d-escritorio"
+              className="boton boton-salir"
               onClick={cerrarSesion}
+              aria-label="Cerrar sesión"
+              title="Finalizar sesión en el sistema"
               style={{ borderColor: 'rgba(255,255,255,0.5)', color: '#ffffff', background: 'transparent' }}
             >
-              Cerrar sesión
+              <LogOut size={16} aria-hidden="true" />
+              <span className="texto-ocultable-movil">Cerrar sesión</span>
             </button>
           </div>
         </header>
@@ -203,7 +211,7 @@ export default function Plantilla() {
         <div className="barra-lateral-cabecera">
           <div className="logo-institucional">
             <div className="logo-icono-contenedor">
-              <Bike size={24} aria-hidden="true" />
+              <LogoSistema size={30} />
             </div>
             <div className="logo-titulos">
               <span className="logo-marca">UCSM</span>
@@ -311,12 +319,13 @@ export default function Plantilla() {
             {/* Botón de acceso directo para Cerrar sesión */}
             <button
               type="button"
-              className="boton d-escritorio"
+              className="boton boton-salir"
               onClick={cerrarSesion}
+              aria-label="Cerrar sesión"
               title="Finalizar sesión en el sistema"
             >
               <LogOut size={16} aria-hidden="true" />
-              Cerrar sesión
+              <span className="texto-ocultable-movil">Cerrar sesión</span>
             </button>
           </div>
         </header>
@@ -352,21 +361,23 @@ function IndicadorConexion({ conectado, siempre = false }) {
 }
 
 /**
- * Accesos de Ayuda y Soporte en la barra superior de todas las pantallas (Nielsen H10; ITIL 4: punto de entrada de
- * incidencias). Soporte lleva la pantalla de origen para que el reporte la incluya.
+ * Acceso único a «Ayuda y soporte» en la barra superior de todas las pantallas (Nielsen H10; ITIL 4: punto de
+ * entrada de incidencias). La página reúne la guía del rol y el canal de soporte, y recibe la pantalla de origen
+ * para que el reporte la incluya. En el celular se muestra solo el ícono para que la barra no se desborde.
  */
 function AccesosAyuda({ pantalla, enGarita = false }) {
   const estilo = enGarita ? { borderColor: 'rgba(255,255,255,0.5)', color: '#ffffff', background: 'transparent' } : undefined;
   return (
-    <>
-      <Link className="boton" to="/ayuda" state={{ desde: pantalla }} style={estilo} title="Guía rápida de su rol">
-        <HelpCircle size={16} aria-hidden="true" />
-        Ayuda
-      </Link>
-      <Link className="boton" to="/ayuda#soporte" state={{ desde: pantalla }} style={estilo} title="Reportar un problema">
-        <LifeBuoy size={16} aria-hidden="true" />
-        Soporte
-      </Link>
-    </>
+    <Link
+      className="boton boton-ayuda"
+      to="/ayuda"
+      state={{ desde: pantalla }}
+      style={estilo}
+      title="Guía de su rol y canal de soporte"
+      aria-label="Ayuda y soporte"
+    >
+      <HelpCircle size={16} aria-hidden="true" />
+      <span className="texto-ocultable-movil">Ayuda y soporte</span>
+    </Link>
   );
 }

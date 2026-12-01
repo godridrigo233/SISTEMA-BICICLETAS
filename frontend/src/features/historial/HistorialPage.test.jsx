@@ -28,6 +28,13 @@ describe('W5 · Historial personal', () => {
     expect(consultarHistorial).toHaveBeenLastCalledWith(expect.objectContaining({ pagina: 2 }));
   });
 
+  it('en el celular cada celda lleva su etiqueta para mostrarse como tarjeta', async () => {
+    render(<HistorialPage />);
+    const celda = (await screen.findByText('Trek (Azul)')).closest('td');
+    expect(celda).toHaveAttribute('data-etiqueta', 'Bicicleta');
+    expect(celda.closest('table')).toHaveClass('tabla-tarjetas');
+  });
+
   it('bloquea un rango de fechas invertido y filtra por tipo', async () => {
     const usuario = userEvent.setup();
     render(<HistorialPage />);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Check, KeyRound, Lock, ShieldAlert, X } from 'lucide-react';
 import { RUTA_INICIO_POR_ROL } from '../../app/rutasPorRol';
@@ -15,6 +15,10 @@ export default function CambiarPasswordPage() {
   const [confirmacion, setConfirmacion] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    document.title = 'Cree su contraseña — Bicicletas UCSM';
+  }, []);
 
   // Sin sesión, o si se recargó la página y ya no se tiene la contraseña temporal: volver al Login.
   if (!sesion || !passwordTemporal.current) {

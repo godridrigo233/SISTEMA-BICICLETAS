@@ -1569,3 +1569,93 @@ fieldset legend {
   white-space: nowrap;
   border: 0;
 }
+
+/* --------------------------------------------------------------------------
+   19. CELULAR (< 640 px): barra superior compacta y tablas como tarjetas
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  /* La barra no se desborda: el menú (☰) y la sesión quedan siempre visibles */
+  .barra-superior,
+  .barra {
+    gap: var(--espacio-2);
+    padding: 0 var(--espacio-3);
+  }
+  .barra-derecha {
+    gap: var(--espacio-2);
+    flex-shrink: 0;
+  }
+  .barra-titulo-pantalla,
+  .usuario-info,
+  .texto-ocultable-movil {
+    display: none;
+  }
+  .boton-ayuda,
+  .boton-salir {
+    padding: 0;
+    width: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .usuario-trigger {
+    padding: 4px;
+  }
+  .barra-garita .indicador-conexion.en-linea {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  /* Tablas con data-etiqueta: cada fila se lee como una tarjeta (etiqueta a la izquierda, valor a la derecha) */
+  .tabla-desplazable:has(.tabla-tarjetas) {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    overflow-x: visible;
+  }
+  .tabla-tarjetas thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabla-tarjetas,
+  .tabla-tarjetas tbody,
+  .tabla-tarjetas tr,
+  .tabla-tarjetas td {
+    display: block;
+    width: 100%;
+  }
+  .tabla-tarjetas tbody tr,
+  .tabla-tarjetas tbody tr:nth-child(even) {
+    background: #ffffff;
+    border: 1px solid var(--gris-200);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+    margin-bottom: var(--espacio-3);
+    padding: var(--espacio-2) var(--espacio-3);
+  }
+  .tabla-tarjetas td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--espacio-3);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gris-100);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .tabla-tarjetas tbody tr td:last-child {
+    border-bottom: none;
+  }
+  .tabla-tarjetas td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gris-600);
+    text-align: left;
+    flex-shrink: 0;
+  }
+}

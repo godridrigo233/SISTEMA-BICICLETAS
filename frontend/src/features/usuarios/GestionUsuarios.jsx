@@ -192,7 +192,7 @@ export default function GestionUsuarios() {
 
         {pagina && (
           <div className="tabla-desplazable">
-            <table className="tabla">
+            <table className="tabla tabla-tarjetas">
               <thead>
                 <tr>
                   <th>Correo institucional</th>
@@ -205,16 +205,16 @@ export default function GestionUsuarios() {
               <tbody>
                 {pagina.elementos.map((u) => (
                   <tr key={u.idUsuario}>
-                    <td>
+                    <td data-etiqueta="Correo">
                       <span style={{ fontWeight: 600 }}>{u.correo}</span>
                     </td>
-                    <td>
+                    <td data-etiqueta="Rol">
                       <span className="etiqueta" style={{ background: 'var(--gris-100)', borderColor: 'var(--gris-200)' }}>
                         {u.rol}
                       </span>
                     </td>
-                    <td>{fecha(u.creadoEnUtc)}</td>
-                    <td>
+                    <td data-etiqueta="Creado">{fecha(u.creadoEnUtc)}</td>
+                    <td data-etiqueta="Cuenta">
                       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
                         <input
                           type="checkbox"
@@ -229,7 +229,7 @@ export default function GestionUsuarios() {
                         </span>
                       </label>
                     </td>
-                    <td>
+                    <td data-etiqueta="Acción">
                       <button
                         type="button"
                         className="boton"
