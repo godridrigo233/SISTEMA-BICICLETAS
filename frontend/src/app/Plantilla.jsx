@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { NOMBRE_SISTEMA } from './constantes';
+import LogoSistema from '../componentes/LogoSistema';
 import { useSesion } from '../features/auth/SesionContext';
 import { useConexion } from '../services/conexion';
 import { MENU_POR_ROL, NOMBRE_ROL, ROL } from './rutasPorRol';
@@ -127,7 +128,7 @@ export default function Plantilla() {
         <header className="barra barra-garita">
           <div className="logo-institucional">
             <div className="logo-icono-contenedor">
-              <Bike size={22} aria-hidden="true" />
+              <LogoSistema size={30} />
             </div>
             <div className="logo-titulos">
               <span className="logo-marca">UCSM · Control de Bicicletas</span>
@@ -210,7 +211,7 @@ export default function Plantilla() {
         <div className="barra-lateral-cabecera">
           <div className="logo-institucional">
             <div className="logo-icono-contenedor">
-              <Bike size={24} aria-hidden="true" />
+              <LogoSistema size={30} />
             </div>
             <div className="logo-titulos">
               <span className="logo-marca">UCSM</span>

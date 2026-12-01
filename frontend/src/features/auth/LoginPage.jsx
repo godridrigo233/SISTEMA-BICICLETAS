@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Bike, CheckCircle2, Eye, EyeOff, Lock, LogIn, Mail, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, Lock, LogIn, Mail, ShieldCheck } from 'lucide-react';
+import LogoSistema from '../../componentes/LogoSistema';
 import { NOMBRE_SISTEMA } from '../../app/constantes';
 import { RUTA_INICIO_POR_ROL } from '../../app/rutasPorRol';
 import { mensajeDeError } from '../../services/apiClient';
@@ -64,7 +65,7 @@ export default function LoginPage() {
           <div>
             <div className="login-marca">
               <div className="logo-icono-contenedor" style={{ background: 'rgba(255,255,255,0.2)', width: 48, height: 48 }}>
-                <Bike size={28} aria-hidden="true" />
+                <LogoSistema size={36} />
               </div>
               <span>UCSM</span>
             </div>
